@@ -1,5 +1,7 @@
 import TecnologiaCard from "@/components/TecnologiaCard/TecnologiaCard"
 import tecnologias from '@/data/tecnologias.json'
+import Link from "next/link"
+
 
 export default function TecnologiasPage() {
   return (
@@ -8,13 +10,15 @@ export default function TecnologiasPage() {
 
         <p>Nesta aplicação utilizamos várias tecnologias</p>
 
-        {tecnologias.map((tecnologia) => (
+        {tecnologias.map((tecnologia, index) => (
 
-            <TecnologiaCard
+          <Link href={`/tecnologias/${index}`}>
+          <TecnologiaCard
             nome={tecnologia.nome}
             criador={tecnologia.criador}
             ano={tecnologia.ano}
         />
+          </Link>  
         ))}
         
 
